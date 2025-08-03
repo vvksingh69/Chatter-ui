@@ -8,7 +8,7 @@ interface LoginRequest {
 }
 
 const useLogin = () => {
-  const [error, setError] = useState<boolean>();
+  const [error, setError] = useState<string>();
 
   const login = async (request: LoginRequest) => {
     const res = await fetch(`${API_URL}/auth/login`, {
@@ -19,12 +19,21 @@ const useLogin = () => {
       body: JSON.stringify(request),
     });
 
+    //this block executes if the login attempt was unsuccesful
     if (!res.ok) {
-      setError(true);
+      //if the login attempt was unsuccesssful due to wrong credentials - we get status 401
+      //we display Credentials are not valid in this case.
+      if (res.status === 401) {
+        setError('Credentials are not valid');
+        return;
+      } else {
+        //login was unsuccessful , but it is not due to 401 - something went wrong
+        setError('Unknown error occured');
+      }
       return;
     }
-    //successfully logged in
-    setError(false);
+    //successfully logged in, reset the error status
+    setError('');
     //clear the cache and refetch all the queries.
     await client.refetchQueries({ include: 'active' });
   };

@@ -9,7 +9,7 @@ const Login = () => {
     <Auth
       submitLabel="login"
       onSubmit={(request) => login(request)}
-      error={error ? 'Credentials are not Valid' : ''}
+      error={error}
     >
       <Link to={'/signup'} style={{ alignSelf: 'center' }}>
         <MUILink>SIGNUP</MUILink>
