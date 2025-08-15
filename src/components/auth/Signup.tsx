@@ -4,10 +4,12 @@ import { Link as MUILink } from '@mui/material';
 import { useCreateUser } from '../../hooks/useCreateUser';
 import { useState } from 'react';
 import { extractErrorMessage } from '../../utils/errors';
+import { useLogin } from '../../hooks/useLogin';
 
 const Signup = () => {
   const [createUser] = useCreateUser();
   const [error, setError] = useState<string>('');
+  const { login } = useLogin();
 
   return (
     <Auth
@@ -24,6 +26,7 @@ const Signup = () => {
           });
           //resetting the error to an empty string - in case it was set previously
           setError('');
+          login({ email, password });
         } catch (error) {
           const errorMessage = extractErrorMessage(error);
           if (errorMessage) {

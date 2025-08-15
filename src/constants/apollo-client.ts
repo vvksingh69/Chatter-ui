@@ -9,11 +9,19 @@ const logoutLink = onError((error) => {
     error.graphQLErrors?.length &&
     (error.graphQLErrors[0].extensions?.originalError as any).statusCode === 401
   ) {
-    if (!excludedRoutes.includes(window.location.pathname)) {
-      console.log('navigating to login');
-      console.log('Path to be rendered from Guard', window.location.pathname);
-      router.navigate('/login');
-      client.resetStore();
+    try {
+      if (!excludedRoutes.includes(window.location.pathname)) {
+        router.navigate('/login');
+
+        //reset store - resets the store by clearing the cookies and everything
+        //but it also actively refetches any query created by the mounted component.
+        //and as the error is returned asynchronously , (resetStore returns a promise) - the try catch block is not able to handle it.
+        //therefore , we need to use .catch() to handle the promise.
+        //also , we cannot wrap the entire function with async - therefore , we cannot use await here as well.
+        client.resetStore().catch((resetError) => {});
+      }
+    } catch (error) {
+      console.log(error);
     }
   }
 });
