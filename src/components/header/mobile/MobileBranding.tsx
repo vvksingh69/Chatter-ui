@@ -1,6 +1,6 @@
 import Typography from '@mui/material/Typography';
 import ForumIcon from '@mui/icons-material/Forum';
-import router from '../Routes';
+import router from '../../Routes';
 const MobileBranding = () => {
   return (
     <>
@@ -28,4 +28,4 @@ const MobileBranding = () => {
   );
 };
 
-export { MobileBranding };
+export default MobileBranding;
