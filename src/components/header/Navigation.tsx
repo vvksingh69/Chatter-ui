@@ -1,8 +1,10 @@
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
+import { Page } from '../../interface/page.interface';
+import router from '../Routes';
 
 interface NavigationProps {
-  pages: string[];
+  pages: Page[];
 }
 
 const Navigation = ({ pages }: NavigationProps) => {
@@ -10,8 +12,12 @@ const Navigation = ({ pages }: NavigationProps) => {
     <>
       <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
         {pages.map((page) => (
-          <Button key={page} sx={{ my: 2, color: 'white', display: 'block' }}>
-            {page}
+          <Button
+            key={page.title}
+            sx={{ my: 2, color: 'white', display: 'block' }}
+            onClick={() => router.navigate(page.path)}
+          >
+            {page.title}
           </Button>
         ))}
       </Box>
