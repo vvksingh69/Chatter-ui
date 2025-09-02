@@ -8,6 +8,8 @@ import { useState } from 'react';
 import Typography from '@mui/material/Typography';
 import { useLogout } from '../../hooks/useLogout';
 import { onLogout } from '../../utils/logout';
+import { snackVar } from '../../constants/snack';
+import { UNKNOWN_ERROR_SNACK_MESSAGE } from '../../constants/errors';
 
 const Settings = () => {
   const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
@@ -47,9 +49,15 @@ const Settings = () => {
           <MenuItem
             key="logout"
             onClick={async () => {
-              await logout();
-              onLogout();
-              handleCloseUserMenu();
+              try {
+                console.log('clicking logout');
+                await logout();
+                onLogout();
+                handleCloseUserMenu();
+              } catch (error) {
+                console.log('Cac=tch block');
+                snackVar(UNKNOWN_ERROR_SNACK_MESSAGE);
+              }
             }}
           >
             <Typography sx={{ textAlign: 'center' }}>Logout</Typography>

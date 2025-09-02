@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { API_URL } from '../constants/urls';
 import client from '../constants/apollo-client';
+import { UNKNOWN_ERROR_MESSAGE } from '../constants/errors';
 
 interface LoginRequest {
   email: string;
@@ -28,7 +29,7 @@ const useLogin = () => {
         return;
       } else {
         //login was unsuccessful , but it is not due to 401 - something went wrong
-        setError('Unknown error occured');
+        setError(UNKNOWN_ERROR_MESSAGE);
       }
       return;
     }
